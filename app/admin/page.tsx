@@ -6,8 +6,10 @@ import { AdminActivityImport } from "@/components/admin-activity-import";
 import { AdminBusinesses } from "@/components/admin-businesses";
 import { AdminNotificationCampaigns } from "@/components/admin-notification-campaigns";
 import { AdminReports } from "@/components/admin-reports";
+import { AdminUsers } from "@/components/admin-users";
 import { ContentMaintenancePanel } from "@/components/content-maintenance-panel";
 import { requireAdmin } from "@/lib/admin-auth";
+import { getAdminUsers } from "@/lib/admin-users";
 import { getActivityScannerOperations } from "@/lib/ai-activity-operations";
 import { getActivityExtractionProvider } from "@/lib/ai-activity-extraction";
 import { defaultActivityScannerPrompt, getActivityScannerPromptTemplate } from "@/lib/ai-activity-prompt";
@@ -32,14 +34,6 @@ type AdminActivityRow = {
   organizerName: string;
   status: string;
   title: string;
-};
-
-type AdminUserRow = {
-  disabledAt: Date | null;
-  displayName: string | null;
-  email: string;
-  id: string;
-  isAdmin: boolean;
 };
 
 type AdminReportRow = {
@@ -160,13 +154,20 @@ type AdminScannerCandidateRow = {
   title: string;
 };
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ userQuery?: string | string[]; userCursor?: string | string[] }>;
+}) {
   const admin = await requireAdmin();
 
   if (!admin.ok) {
     redirect("/admin/login");
   }
 
+  const params = await searchParams;
+  const userQuery = typeof params.userQuery === "string" ? params.userQuery.trim().slice(0, 120) : "";
+  const userCursor = typeof params.userCursor === "string" ? params.userCursor.slice(0, 120) : undefined;
   const [
     users,
     businesses,
@@ -179,11 +180,7 @@ export default async function AdminPage() {
     auditLogs,
     scannerDashboard,
   ] = await Promise.all([
-    prisma.user.findMany({
-      select: { id: true, email: true, displayName: true, isAdmin: true, disabledAt: true, createdAt: true },
-      orderBy: { createdAt: "desc" },
-      take: 8,
-    }),
+    getAdminUsers(userQuery, userCursor, 20),
     prisma.business.findMany({
       select: { id: true, name: true, status: true, _count: { select: { activities: true, members: true } } },
       orderBy: [{ status: "asc" }, { name: "asc" }],
@@ -261,19 +258,18 @@ export default async function AdminPage() {
             />
           </section>
 
-          <section className="account-card">
+          <section className="account-card" id="users">
             <h2>Gebruikers</h2>
-            <div className="admin-table">
-              {(users as AdminUserRow[]).map((user) => (
-                <div className="admin-row" key={user.id}>
-                  <span>
-                    <strong>{user.displayName ?? user.email}</strong>
-                    <small>{user.email}</small>
-                  </span>
-                  <span className="status-pill">{user.disabledAt ? "uitgeschakeld" : user.isAdmin ? "admin" : "actief"}</span>
-                </div>
-              ))}
-            </div>
+            <AdminUsers
+              key={JSON.stringify([userQuery, userCursor])}
+              currentUserId={admin.userId}
+              hasCursor={Boolean(userCursor)}
+              nextCursor={users.nextCursor}
+              query={userQuery}
+              users={users.items.map(({ id, displayName, email, isAdmin, credentialLogin, disabledAt }) => ({
+                id, displayName, email, isAdmin, credentialLogin, disabled: Boolean(disabledAt),
+              }))}
+            />
           </section>
 
           <section className="account-card">

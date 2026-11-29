@@ -11,6 +11,11 @@ export const sensitiveAuditActions: AuditActionCoverage[] = [
     purpose: "First admin creation or promotion.",
   },
   {
+    action: "operator.admin.password.reset",
+    source: "scripts/reset-master-admin.mjs",
+    purpose: "An operator resets the configured master admin password.",
+  },
+  {
     action: "business.member.upsert",
     source: "app/api/businesses/[businessId]/members/route.ts",
     purpose: "Business owner adds or reactivates a member.",
@@ -104,6 +109,16 @@ export const sensitiveAuditActions: AuditActionCoverage[] = [
     action: "admin.user.update",
     source: "app/api/admin/users/[userId]/route.ts",
     purpose: "Admin disables users or changes admin rights.",
+  },
+  {
+    action: "admin.user.create",
+    source: "app/api/admin/users/route.ts",
+    purpose: "Admin adds a user with a temporary password.",
+  },
+  {
+    action: "admin.user.password.reset",
+    source: "app/api/admin/users/[userId]/password/route.ts",
+    purpose: "Admin sets a temporary password for an existing user.",
   },
   {
     action: "admin.report.update",

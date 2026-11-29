@@ -141,7 +141,8 @@ Business:
 
 Admin:
 
-- `GET /api/admin/users`
+- `GET/POST /api/admin/users`
+- `PATCH /api/admin/users/:id/password`
 - `GET/PATCH /api/admin/businesses`
 - `GET/PATCH /api/admin/activities`
 - `GET/POST/PATCH /api/admin/categories`

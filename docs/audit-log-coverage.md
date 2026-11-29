@@ -22,6 +22,9 @@ Covered actions:
 | `admin.business.status.update` | Admin approves, suspends, or resets a business. |
 | `admin.activity.status.update` | Admin moderates an activity status. |
 | `admin.user.update` | Admin disables users or changes admin rights. |
+| `admin.user.create` | Admin adds a user with a temporary password. |
+| `admin.user.password.reset` | Admin sets a temporary password for an existing user. |
+| `operator.admin.password.reset` | Operator resets the configured master admin password. |
 | `admin.report.update` | Admin reviews or dismisses a report. |
 | `admin.category.create` | Admin creates an activity category. |
 | `admin.category.update` | Admin updates an activity category. |

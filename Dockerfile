@@ -34,6 +34,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/seed-credentials.mjs ./scripts/seed-credentials.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/reset-master-admin.mjs ./scripts/reset-master-admin.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/lib/password-auth.ts ./lib/password-auth.ts
 
 USER nextjs
 EXPOSE 3000
