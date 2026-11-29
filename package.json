@@ -15,6 +15,7 @@
     "health": "curl -fsS http://127.0.0.1:${PORT:-3088}/api/health",
     "release:check": "tsx scripts/release-check.ts",
     "admin:ensure": "tsx scripts/ensure-admin.ts",
+    "admin:reset-password": "node scripts/reset-master-admin.mjs",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",

@@ -30,6 +30,7 @@ Build the operational admin backend needed to keep the platform trustworthy.
 ## Admin Capabilities
 
 - Search users.
+- Add users with a temporary password and reset passwords for existing accounts.
 - Disable users.
 - Create/approve/suspend businesses.
 - View and edit activities.
@@ -41,8 +42,9 @@ Build the operational admin backend needed to keep the platform trustworthy.
 
 ## API Changes
 
-- `GET /api/admin/users`
+- `GET/POST /api/admin/users`
 - `PATCH /api/admin/users/:id`
+- `PATCH /api/admin/users/:id/password`
 - `GET /api/admin/businesses`
 - `PATCH /api/admin/businesses/:id`
 - `GET /api/admin/activities`

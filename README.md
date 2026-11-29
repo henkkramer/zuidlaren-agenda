@@ -83,6 +83,14 @@ docker compose exec \
 
 Optional username overrides are `SEED_ADMIN_USERNAME`, `SEED_USER_USERNAME`, and `SEED_OWNER_USERNAME`; they default to `admin`, `henk`, and `eigenaar`.
 
+To recover an existing master admin account, run the command from the Compose project directory after deploying the updated web image.
+
+```bash
+docker compose exec web npm run admin:reset-password
+```
+
+The command uses `SEED_ADMIN_USERNAME` from the container environment, or `admin` if unset. It prints a generated temporary password for the matching active admin account. Sign in at `/admin/login` and replace it at `/account#password`.
+
 Check a deployed release:
 
 ```bash

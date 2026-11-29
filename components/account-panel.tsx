@@ -214,9 +214,9 @@ export function AccountPanel(props: AccountPanelProps) {
             </div>
 
             {props.user.credentialLogin ? (
-              <div className="account-card">
+              <div className="account-card" id="password">
                 <h2>Wachtwoord</h2>
-                {props.user.mustChangePassword ? <p className="account-muted">Wijzig het standaardwachtwoord na de eerste login.</p> : null}
+                {props.user.mustChangePassword ? <p className="account-muted">Vervang je tijdelijke wachtwoord door een eigen wachtwoord.</p> : null}
                 <p className="account-muted">Loginnaam: {props.user.credentialLogin}</p>
                 <label>
                   Huidig wachtwoord
